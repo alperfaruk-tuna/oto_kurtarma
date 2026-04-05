@@ -3,6 +3,13 @@
  * Initializes all modules and components
  */
 
+// ============================================================
+// 🔒 BAKIM MODU - Siteyi askıya almak için true yapın
+//    Siteyi geri açmak için false yapın
+// ============================================================
+const MAINTENANCE_MODE = true;
+// ============================================================
+
 import { Navigation } from './modules/navigation.js';
 import { ContactForm } from './modules/form.js';
 import { AnimationController } from './modules/animations.js';
@@ -11,6 +18,55 @@ import LazyLoader from './utils/lazyload.js';
 
 // Initialize when DOM is ready
 document.addEventListener('DOMContentLoaded', async () => {
+
+  // 🔒 Bakım Modu - 404 Sayfası
+  if (MAINTENANCE_MODE) {
+    document.title = '404 Not Found';
+    document.body.innerHTML = `
+      <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #fff; font-family: Arial, Helvetica, sans-serif; color: #333; }
+      </style>
+      <div style="
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fafafa;
+        padding: 20px;
+      ">
+        <div style="text-align: center; max-width: 520px;">
+          <h1 style="
+            font-size: 120px;
+            font-weight: 900;
+            color: #ddd;
+            line-height: 1;
+            margin-bottom: 10px;
+            letter-spacing: -4px;
+          ">404</h1>
+          <h2 style="
+            font-size: 22px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 16px;
+          ">Page Not Found</h2>
+          <p style="
+            font-size: 15px;
+            color: #999;
+            line-height: 1.6;
+            margin-bottom: 30px;
+          ">The page you are looking for might have been removed,
+             had its name changed, or is temporarily unavailable.</p>
+          <hr style="border: none; border-top: 1px solid #eee; margin-bottom: 20px;">
+          <p style="font-size: 12px; color: #bbb;">
+            Apache/2.4.41 (Ubuntu) Server at ${window.location.hostname} Port ${window.location.port || 80}
+          </p>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
   console.log('Oto Kurtarma Website - Initializing...');
 
   // GPS share button (opens Google Maps with current coords)
